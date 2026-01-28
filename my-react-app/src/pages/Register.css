@@ -1,0 +1,224 @@
+/* Reset */
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+:root {
+  --text: rgba(255, 255, 255, 0.92);
+  --muted: rgba(255, 255, 255, 0.65);
+  --glass: rgba(255, 255, 255, 0.08);
+  --glass2: rgba(255, 255, 255, 0.12);
+  --border: rgba(255, 255, 255, 0.18);
+  --shadow: rgba(0, 0, 0, 0.35);
+  --blue: #2f76ff;
+  --blueHover: #1f63ea;
+}
+
+body {
+  font-family: system-ui, -apple-system, Segoe UI, Roboto, Arial, sans-serif;
+  color: var(--text);
+  background: #0b1224;
+}
+
+/* Full page background */
+.page {
+  min-height: 100vh;
+  width: 100%;
+  background: linear-gradient(135deg, rgba(30, 58, 138, 0.75) 0%, rgba(20, 30, 80, 0.65) 100%),
+              url('https://images.unsplash.com/photo-150784272343-583f20270319?w=1200&h=800&fit=crop') center/cover;
+  background-attachment: fixed;
+  position: relative;
+  display: grid;
+  place-items: center;
+  padding: 28px 18px 60px;
+}
+
+/* Top left back link */
+.back {
+  position: absolute;
+  top: 18px;
+  left: 18px;
+  color: var(--muted);
+  text-decoration: none;
+  font-size: 14px;
+  display: inline-flex;
+  gap: 8px;
+  align-items: center;
+  padding: 10px 12px;
+  border-radius: 10px;
+  background: rgba(0, 0, 0, 0.15);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  backdrop-filter: blur(8px);
+}
+
+.back:hover {
+  color: var(--text);
+  background: rgba(0, 0, 0, 0.22);
+}
+
+/* Glass card */
+.card {
+  width: min(500px, 92vw);
+  padding: 24px 28px 20px;
+  border-radius: 22px;
+
+  background: linear-gradient(
+    180deg,
+    rgba(255, 255, 255, 0.10),
+    rgba(255, 255, 255, 0.06)
+  );
+
+  border: 1px solid var(--border);
+  box-shadow: 0 18px 60px var(--shadow);
+  backdrop-filter: blur(14px);
+}
+
+/* Logo */
+.logo {
+  width: 42px;
+  height: 42px;
+  border-radius: 12px;
+  display: grid;
+  place-items: center;
+  background: rgba(255, 255, 255, 0.10);
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  margin: 0 auto 14px;
+}
+
+.logo span {
+  font-weight: 700;
+  opacity: 0.9;
+}
+
+/* Headings */
+.title {
+  text-align: center;
+  font-size: 32px;
+  letter-spacing: 0.2px;
+}
+
+.subtitle {
+  text-align: center;
+  margin-top: 8px;
+  margin-bottom: 22px;
+  color: var(--muted);
+  font-size: 14px;
+}
+
+/* Form */
+.form {
+  display: grid;
+  gap: 14px;
+}
+
+.row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 14px;
+}
+
+.field label {
+  display: block;
+  font-size: 11px;
+  letter-spacing: 0.7px;
+  text-transform: uppercase;
+  color: rgba(255, 255, 255, 0.65);
+  margin: 6px 0 8px;
+}
+
+.field input {
+  width: 100%;
+  height: 44px;
+  border-radius: 12px;
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  background: rgba(0, 0, 0, 0.22);
+  color: var(--text);
+  padding: 0 14px;
+  outline: none;
+}
+
+.field input::placeholder {
+  color: rgba(255, 255, 255, 0.38);
+}
+
+.field input.error {
+  border-color: #ef4444;
+  background: rgba(239, 68, 68, 0.1);
+}
+
+.errorMsg {
+  color: #fca5a5;
+  font-size: 11px;
+  margin-top: 4px;
+  display: block;
+}
+
+/* Button */
+.btn {
+  margin-top: 10px;
+  height: 46px;
+  border: none;
+  border-radius: 12px;
+  background: var(--blue);
+  color: white;
+  font-weight: 700;
+  cursor: pointer;
+  box-shadow: 0 10px 26px rgba(47, 118, 255, 0.26);
+  transition: all 0.3s ease;
+}
+
+.btn:hover:not(:disabled) {
+  background: var(--blueHover);
+  transform: translateY(-2px);
+  box-shadow: 0 12px 32px rgba(47, 118, 255, 0.35);
+}
+
+.btn:disabled {
+  opacity: 0.7;
+  cursor: not-allowed;
+}
+
+/* Footer text */
+.footerText {
+  text-align: center;
+  margin-top: 12px;
+  color: var(--muted);
+  font-size: 13px;
+}
+
+.footerText a {
+  color: var(--text);
+  text-decoration: none;
+  font-weight: 600;
+}
+
+.footerText a:hover {
+  text-decoration: underline;
+}
+
+/* Bottom page footer */
+.bottomText {
+  position: absolute;
+  bottom: 18px;
+  left: 0;
+  right: 0;
+  text-align: center;
+  color: rgba(255, 255, 255, 0.35);
+  font-size: 12px;
+  letter-spacing: 0.6px;
+}
+
+/* Responsive */
+@media (max-width: 720px) {
+  .card {
+    padding: 26px 18px 22px;
+  }
+  .row {
+    grid-template-columns: 1fr;
+  }
+  .title {
+    font-size: 28px;
+  }
+}
